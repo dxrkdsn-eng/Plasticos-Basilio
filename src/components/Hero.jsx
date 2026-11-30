@@ -1,9 +1,9 @@
 import { MessageCircle } from 'lucide-react'
 import HeroShelf from './HeroShelf.jsx'
-import { products, categories } from '../data/products.js'
+import { categories } from '../data/products.js'
 import { whatsappLink } from '../data/business.js'
 
-export default function Hero() {
+export default function Hero({ products }) {
   const stats = [
     { value: products.length, label: 'productos en catálogo' },
     { value: categories.length, label: 'categorías' },

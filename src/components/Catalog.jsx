@@ -3,7 +3,7 @@ import SearchBox from './SearchBox.jsx'
 import CategoryFilter from './CategoryFilter.jsx'
 import ProductCard from './ProductCard.jsx'
 import EmptyState from './EmptyState.jsx'
-import { products, categories, categoryLabel } from '../data/products.js'
+import { categories, categoryLabel } from '../data/products.js'
 
 const normalize = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
@@ -14,11 +14,11 @@ const matchesQuery = (p, q) => {
   return tokens.every((t) => hay.includes(t))
 }
 
-export default function Catalog() {
+export default function Catalog({ products }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('todos')
 
-  const matchingQuery = useMemo(() => products.filter((p) => matchesQuery(p, query)), [query])
+  const matchingQuery = useMemo(() => products.filter((p) => matchesQuery(p, query)), [products, query])
   const counts = useMemo(() => {
     const c = { todos: matchingQuery.length }
     categories.forEach((cat) => { c[cat.id] = matchingQuery.filter((p) => p.category === cat.id).length })

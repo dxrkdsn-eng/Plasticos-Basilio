@@ -1,9 +1,9 @@
-import organizador from '../assets/products/organizador.svg'
-import cubetaTapa from '../assets/products/cubeta-tapa.svg'
-import canasta from '../assets/products/canasta.svg'
-import garrafon from '../assets/products/garrafon.svg'
-import recipienteSet from '../assets/products/recipiente-set.svg'
-import frasco from '../assets/products/frasco.svg'
+const organizador = '/products/organizador.svg'
+const cubetaTapa = '/products/cubeta-tapa.svg'
+const canasta = '/products/canasta.svg'
+const garrafon = '/products/garrafon.svg'
+const recipienteSet = '/products/recipiente-set.svg'
+const frasco = '/products/frasco.svg'
 
 const items = [
   { src: organizador, left: '5%', width: '34%', shelfTop: 88, delay: '200ms' },
