@@ -1,3 +1,4 @@
+import useInViewOnce from '../lib/useInViewOnce.js'
 import { PackageCheck, MessageCircle, Store } from 'lucide-react'
 
 // PENDIENTE: validar con el cliente (las afirmaciones de este bloque son de ejemplo).
@@ -8,6 +9,7 @@ const commitments = [
 ]
 
 export default function About() {
+  const [ref, seen] = useInViewOnce(0.25)
   return (
     <section id="nosotros" aria-labelledby="nosotros-titulo" className="bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
@@ -20,9 +22,9 @@ export default function About() {
         </div>
         <div className="lg:col-start-8 lg:col-span-5">
           <h3 className="text-h3">Nuestro compromiso</h3>
-          <ul role="list" className="mt-6 divide-y divide-linea border-y border-linea">
-            {commitments.map(({ Icon, title, text }) => (
-              <li key={title} className="py-6 flex gap-4">
+          <ul ref={ref} data-seen={seen} role="list" className="reveal mt-6 divide-y divide-linea border-y border-linea">
+            {commitments.map(({ Icon, title, text }, i) => (
+              <li key={title} style={{ '--i': i }} className="reveal-item py-6 flex gap-4">
                 <span className="size-11 shrink-0 rounded-full bg-niebla grid place-items-center text-grafito">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>

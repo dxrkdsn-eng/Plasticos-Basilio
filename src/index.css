@@ -19,17 +19,16 @@
   --animate-fade-in: fade-in 420ms ease-out both;
   --animate-drop-in: drop-in 640ms cubic-bezier(.2, .8, .2, 1) both;
   --animate-swing-in: swing-in 500ms cubic-bezier(.2, .8, .2, 1) both;
-  --animate-card-in: card-in 220ms ease-out both;
   @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
   @keyframes drop-in { from { opacity: 0; transform: translateY(-28px) } to { opacity: 1; transform: none } }
   @keyframes swing-in { from { opacity: 0; transform: rotate(-14deg) } to { opacity: 1; transform: rotate(-4deg) } }
-  @keyframes card-in { from { opacity: 0; transform: scale(.98) } to { opacity: 1; transform: none } }
 }
 
 @layer base {
   html { color: var(--color-grafito); background: #fff; -webkit-font-smoothing: antialiased; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
-  section[id] { scroll-margin-top: 5rem }
+  /* Header fijo de 64px (72px solo arriba del todo en escritorio); el relleno de cada sección deja el h2 libre. */
+  section[id] { scroll-margin-top: 4rem }
   :focus-visible { outline: 3px solid var(--color-rojo); outline-offset: 3px }
   body { overflow-x: clip }
 }
@@ -61,12 +60,18 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
     min-height: 3rem; padding: 0 1.25rem; border-radius: var(--radius-control);
     font-weight: 600; font-size: 0.9375rem; font-stretch: 104%; line-height: 1; text-align: center;
-    transition: background-color .15s, color .15s, border-color .15s;
+    transition: background-color .15s, color .15s, border-color .15s, translate .15s ease-out, scale .15s ease-out;
   }
+  .btn svg { transition: transform .15s ease-out; }
+  @media (hover: hover) {
+    .btn:hover { translate: 0 -1px; }
+    .btn:hover svg { transform: rotate(-8deg) scale(1.1); }
+  }
+  .btn:active { scale: .97; translate: 0 0; }
   .btn-primary { background: var(--color-rojo); color: #fff; }
   .btn-primary:hover { background: var(--color-rojo-oscuro); }
   .btn-secondary { background: #fff; color: var(--color-grafito); border: 1.5px solid var(--color-linea); }
-  .btn-secondary:hover { border-color: var(--color-grafito); }
+  .btn-secondary:hover { border-color: var(--color-grafito); background: var(--color-niebla); }
   .btn-outline { background: #fff; color: var(--color-rojo); border: 1.5px solid var(--color-rojo); }
   .btn-outline:hover { background: var(--color-rojo-suave); color: var(--color-rojo-oscuro); }
   .skip-link { position: absolute; left: -9999px; top: 0; }
@@ -77,8 +82,72 @@
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .on-dark :focus-visible { outline-color: #fff; }
+
+  /* Subrayado que se dibuja (nav y footer). El enlace activo lo deja fijo en rojo. */
+  .link-u {
+    --u: currentColor;
+    background: linear-gradient(var(--u), var(--u)) 0 100% / 0 2px no-repeat;
+    padding-bottom: 4px;
+    transition: background-size .22s cubic-bezier(.2, .8, .2, 1), color .2s;
+  }
+  .link-u:hover, .link-u:focus-visible { background-size: 100% 2px; }
+  .link-u[aria-current="true"] { --u: var(--color-rojo); background-size: 100% 2px; }
+
+  .shelf-img { transition: translate .25s cubic-bezier(.2, .8, .2, 1); }
+  .shelf-img:hover { translate: 0 -8px; }
+
+  .progress-bar { transform: scaleX(0); transform-origin: left; will-change: transform; }
+
+  /* Interruptor del admin */
+  .switch {
+    appearance: none; position: relative; flex: none; width: 2.5rem; height: 1.5rem; border-radius: 9999px;
+    background: var(--color-linea); cursor: pointer; transition: background-color .2s;
+  }
+  .switch::before {
+    content: ""; position: absolute; top: .1875rem; left: .1875rem; width: 1.125rem; height: 1.125rem;
+    border-radius: 9999px; background: #fff; box-shadow: 0 1px 2px rgb(38 43 54 / .3);
+    transition: transform .2s cubic-bezier(.2, .8, .2, 1);
+  }
+  .switch:checked { background: var(--color-rojo); }
+  .switch:checked::before { transform: translateX(1rem); }
+
+  .skeleton::after {
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(100deg, transparent 30%, rgb(38 43 54 / .09) 50%, transparent 70%);
+  }
+}
+
+/* Movimiento: todo vive aquí, así que sin esta media query el estado por defecto ya es el final y visible. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; transform: translateY(var(--y, 12px)) } to { opacity: 1; transform: none } }
+  @keyframes pop-in { from { opacity: 0; transform: scale(.98) } to { opacity: 1; transform: none } }
+  @keyframes modal-in { from { opacity: 0; transform: scale(.97) } to { opacity: 1; transform: none } }
+  @keyframes notice-in { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+  @keyframes notice-out { to { opacity: 0 } }
+  @keyframes shimmer { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
+
+  .rise, .rise-head, .rise-card, .rise-menu, .reveal[data-seen="true"] .reveal-item {
+    animation: rise var(--dur) cubic-bezier(.2, .8, .2, 1) both;
+    animation-delay: calc(var(--i, 0) * var(--step));
+  }
+  .rise { --y: 14px; --dur: 500ms; --step: 80ms; }
+  .rise-head { --y: 8px; --dur: 400ms; --step: 60ms; }
+  .rise-card { --y: 10px; --dur: 260ms; --step: 35ms; }
+  .reveal-item { --y: 12px; --dur: 450ms; --step: 90ms; }
+  .reveal[data-seen="false"] .reveal-item { opacity: 0; }
+  .rise-menu { animation: none; --y: 8px; --dur: 250ms; --step: 40ms; }
+  [data-open="true"] .rise-menu { animation: rise var(--dur) cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * var(--step)); }
+
+  .pop-in { animation: pop-in 250ms cubic-bezier(.2, .8, .2, 1) both; }
+  .count-fade { animation: fade-in 220ms ease-out both; }
+  .modal-backdrop { animation: fade-in 200ms ease-out both; }
+  .modal-panel { animation: modal-in 200ms cubic-bezier(.2, .8, .2, 1) both; }
+  .notice { animation: notice-in 200ms ease-out both, notice-out 300ms ease-in 3.2s forwards; }
+  .skeleton::after { transform: translateX(-100%); animation: shimmer 1.4s ease-in-out infinite; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .progress-bar { display: none; }
+  .skeleton img { opacity: 1 !important; }
 }

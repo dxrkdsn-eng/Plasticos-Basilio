@@ -17,7 +17,7 @@ export default function Footer() {
             <h2 className="text-white font-semibold text-sm">Navegación</h2>
             <ul role="list" className="mt-4 space-y-2">
               {navLinks.map((l) => (
-                <li key={l.href}><a href={l.href} className="hover:text-white">{l.label}</a></li>
+                <li key={l.href}><a href={l.href} className="link-u hover:text-white">{l.label}</a></li>
               ))}
             </ul>
           </div>

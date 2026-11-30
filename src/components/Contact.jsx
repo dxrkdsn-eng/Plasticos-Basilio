@@ -3,7 +3,7 @@ import { business, mapsLink, whatsappLink } from '../data/business.js'
 
 function Row({ Icon, label, action, children }) {
   return (
-    <li className="py-5 grid grid-cols-[2.75rem_1fr] sm:grid-cols-[2.75rem_1fr_auto] gap-x-4 gap-y-2 items-start">
+    <li className="py-5 transition-colors duration-200 hover:bg-white/50 grid grid-cols-[2.75rem_1fr] sm:grid-cols-[2.75rem_1fr_auto] gap-x-4 gap-y-2 items-start">
       <span className="size-11 rounded-full bg-white grid place-items-center text-grafito">
         <Icon className="size-5" aria-hidden="true" />
       </span>
@@ -52,7 +52,7 @@ export default function Contact() {
             )}
           </ul>
 
-          <div className="lg:col-span-5 order-first lg:order-none bg-white rounded-panel shadow-card p-6 sm:p-8">
+          <div className="lg:col-span-5 order-first lg:order-none bg-white rounded-panel shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition duration-200 p-6 sm:p-8">
             <span className="size-12 rounded-full bg-rojo text-white grid place-items-center">
               <MessageCircle className="size-6" aria-hidden="true" />
             </span>

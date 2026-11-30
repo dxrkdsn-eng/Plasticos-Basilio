@@ -37,13 +37,15 @@ export default function Catalog({ products }) {
         <SearchBox value={query} onChange={setQuery} />
         <CategoryFilter categories={categories} active={category} counts={counts} onSelect={setCategory} />
         <p aria-live="polite" className="mt-4 text-sm text-pizarra">
-          Mostrando {visible.length} de {products.length} productos{activeLabel ? ` en ${activeLabel}` : ''}
+          <span key={`${category}-${visible.length}`} className="count-fade inline-block">
+            Mostrando {visible.length} de {products.length} productos{activeLabel ? ` en ${activeLabel}` : ''}
+          </span>
         </p>
 
         {visible.length > 0 ? (
           <ul role="list" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-5 lg:gap-6">
-            {visible.map((p) => (
-              <li key={p.id} className="animate-card-in">
+            {visible.map((p, i) => (
+              <li key={`${category}-${p.id}`} className="rise-card" style={{ '--i': Math.min(i, 11) }}>
                 <ProductCard product={p} />
               </li>
             ))}

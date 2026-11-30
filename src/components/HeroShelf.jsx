@@ -36,7 +36,7 @@ export default function HeroShelf() {
           className="absolute translate-y-[9%]"
           style={{ left: it.left, width: it.width, bottom: `calc(${100 - it.shelfTop}% - 1px)` }}
         >
-          <img src={it.src} alt="" width="240" height="240" className="w-full h-auto animate-drop-in" style={{ animationDelay: it.delay }} />
+          <img src={it.src} alt="" width="240" height="240" className="shelf-img w-full h-auto animate-drop-in" style={{ animationDelay: it.delay }} />
         </div>
       ))}
 

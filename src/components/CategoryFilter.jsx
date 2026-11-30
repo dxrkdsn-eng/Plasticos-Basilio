@@ -11,7 +11,7 @@ export default function CategoryFilter({ categories, active, counts, onSelect })
             type="button"
             aria-pressed={isActive}
             onClick={() => onSelect(c.id)}
-            className={`shrink-0 inline-flex items-center gap-2 h-10 px-4 rounded-full text-sm font-semibold border transition-colors ${
+            className={`shrink-0 inline-flex items-center gap-2 h-10 px-4 rounded-full text-sm font-semibold border transition-colors duration-200 ${
               isActive
                 ? 'bg-grafito border-grafito text-white'
                 : `bg-white border-linea hover:border-grafito/40 ${n === 0 ? 'text-pizarra/70' : 'text-grafito'}`

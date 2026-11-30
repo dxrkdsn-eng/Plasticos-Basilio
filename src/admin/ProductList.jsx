@@ -69,7 +69,7 @@ export default function ProductList() {
         </select>
       </div>
 
-      {notice && <p role="status" className="mt-4 rounded-control bg-grafito text-white px-4 py-3 text-sm">{notice}</p>}
+      {notice && <p role="status" className="notice mt-4 rounded-control bg-grafito text-white px-4 py-3 text-sm">{notice}</p>}
       {error && <p role="alert" className="mt-4 rounded-control bg-rojo-suave text-rojo-oscuro px-4 py-3 text-sm">{error}</p>}
       {loading && <p className="mt-6 text-pizarra" role="status">Cargando productos…</p>}
       {!loading && !error && visible.length === 0 && <p className="mt-6 text-pizarra">No hay productos que coincidan.</p>}
@@ -81,11 +81,11 @@ export default function ProductList() {
           </li>
         )}
         {visible.map((p) => (
-          <li key={p.id} className={`px-4 py-3 grid gap-x-3 gap-y-1 items-center grid-cols-[3rem_1fr_auto] md:grid-cols-[3rem_1fr_7rem_7rem_7rem_9rem_4rem_5.5rem_5rem] ${p.activo ? '' : 'opacity-60'}`}>
+          <li key={p.id} className={`px-4 py-3 grid gap-x-3 gap-y-1 items-center grid-cols-[3rem_1fr_auto] md:grid-cols-[3rem_1fr_7rem_7rem_7rem_9rem_4rem_5.5rem_5rem] ${p.activo ? '' : 'opacity-60'} transition duration-200 hover:bg-niebla/70`}>
             <img src={p.imagen_url || '/favicon.svg'} alt="" className="size-12 rounded-control object-cover bg-niebla row-span-2 md:row-span-1" />
             <span className="font-semibold min-w-0 break-words">{p.nombre}</span>
             <label className="inline-flex items-center gap-2 text-sm justify-self-end md:order-8">
-              <input type="checkbox" role="switch" checked={p.activo} onChange={() => toggle(p)} className="size-5 accent-rojo" aria-label={`Activo: ${p.nombre}`} />
+              <input type="checkbox" role="switch" checked={p.activo} onChange={() => toggle(p)} className="switch" aria-label={`Activo: ${p.nombre}`} />
               <span className="md:sr-only">Activo</span>
             </label>
             <span className="text-sm text-pizarra col-start-2 col-span-2 md:col-span-1 md:col-start-auto md:order-3">{categoryLabel(p.categoria)}</span>

@@ -111,8 +111,8 @@ export default function ProductEditor({ product, onClose, onSaved }) {
   const Err = ({ k }) => (errors[k] ? <span className="block mt-1 text-xs text-rojo-oscuro" role="alert">{errors[k]}</span> : null)
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-grafito/50" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="ed-title" className="bg-white w-full max-w-lg h-full overflow-y-auto shadow-float">
+    <div className="modal-backdrop fixed inset-0 z-50 flex justify-end bg-grafito/50" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="ed-title" className="modal-panel bg-white w-full max-w-lg h-full overflow-y-auto shadow-float">
         <form onSubmit={save} noValidate className="p-5 sm:p-6">
           <div className="flex items-center gap-3">
             <h2 id="ed-title" className="text-h3 mr-auto">{isNew ? 'Nuevo producto' : 'Editar producto'}</h2>

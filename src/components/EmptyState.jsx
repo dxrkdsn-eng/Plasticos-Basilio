@@ -9,7 +9,7 @@ export default function EmptyState({ query, categoryLabel, onShowAll, onClear })
     : 'No hay productos en esta categoría'
 
   return (
-    <div className="mt-8 rounded-card bg-white border border-dashed border-linea px-6 py-12 text-center">
+    <div className="pop-in mt-8 rounded-card bg-white border border-dashed border-linea px-6 py-12 text-center">
       <SearchX className="size-10 text-pizarra mx-auto" aria-hidden="true" />
       <h3 className="text-h3 mt-4">{title}</h3>
       <p className="mt-2 text-pizarra max-w-[52ch] mx-auto">
